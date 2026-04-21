@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="John Doe — Product Manager. Data-driven product leader with experience at Airbnb and Uber." />
+    <meta name="theme-color" content="#3b63f5" />
+    <title>John Doe · Product Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Inline to avoid FOUC on theme restore
+      (function () {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased font-sans transition-colors duration-300">
+
+    <!-- Decorative background blobs -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-brand-300/30 blur-3xl dark:bg-brand-700/20"></div>
+      <div class="absolute top-1/3 -right-32 h-[28rem] w-[28rem] rounded-full bg-purple-300/30 blur-3xl dark:bg-purple-900/20"></div>
+      <div class="absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-cyan-200/30 blur-3xl dark:bg-cyan-900/20"></div>
+    </div>
+
+    <!-- Nav -->
+    <header class="sticky top-0 z-40 backdrop-blur-lg bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
+      <nav class="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
+        <a href="#hero" class="font-display font-bold text-lg tracking-tight flex items-center gap-2">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-purple-500 text-white shadow-lg shadow-brand-500/20" data-initials>JD</span>
+          <span data-name>John Doe</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Experience</a>
+          <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Projects</a>
+          <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Skills</a>
+          <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Contact</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            aria-label="Toggle theme">
+            <svg class="hidden dark:block h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m0-12.728l1.414 1.414M16.95 16.95l1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="block dark:hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button id="menu-toggle" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800" aria-label="Menu">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </nav>
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90">
+        <div class="mx-auto max-w-6xl px-5 py-3 flex flex-col gap-3 text-sm font-medium">
+          <a href="#about" class="py-1">About</a>
+          <a href="#experience" class="py-1">Experience</a>
+          <a href="#projects" class="py-1">Projects</a>
+          <a href="#skills" class="py-1">Skills</a>
+          <a href="#contact" class="py-1">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="hero" class="relative mx-auto max-w-6xl px-5 sm:px-8 pt-20 sm:pt-28 pb-24">
+        <div class="grid md:grid-cols-5 gap-10 items-center">
+          <div class="md:col-span-3 animate-fade-up">
+            <div class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 ring-1 ring-brand-200/60 dark:ring-brand-500/20">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-title>Product Manager</span> · <span data-location>San Francisco, CA</span>
+            </div>
+            <div id="hero-content" class="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] prose-hero"></div>
+            <div class="mt-10 flex flex-wrap gap-3">
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:-translate-y-0.5 transition shadow-lg shadow-slate-900/10">
+                View my work
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-900 transition">Get in touch</a>
+            </div>
+          </div>
+          <div class="md:col-span-2 flex justify-center md:justify-end">
+            <div class="relative animate-float">
+              <div class="absolute -inset-4 rounded-3xl bg-gradient-to-br from-brand-500/30 to-purple-500/30 blur-2xl"></div>
+              <div class="relative h-56 w-56 sm:h-64 sm:w-64 rounded-3xl bg-gradient-to-br from-brand-500 to-purple-600 shadow-2xl shadow-brand-500/30 flex items-center justify-center text-white">
+                <div class="text-center px-6">
+                  <div class="font-display text-6xl font-bold" data-initials>JD</div>
+                  <div class="mt-2 text-sm font-medium text-white/80" data-title>Product Manager</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="md:col-span-1">
+            <div class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">01 · About</div>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">About me</h2>
+          </div>
+          <div id="about-content" class="md:col-span-2 prose-section"></div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">02 · Experience</div>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Where I've worked</h2>
+          </div>
+        </div>
+        <div id="experience-content" class="mt-12 relative"></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">03 · Projects</div>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Selected work</h2>
+        <div id="projects-content" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">04 · Skills</div>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Skill radar</h2>
+            <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-md">
+              A self-assessment of core product competencies — calibrated against
+              peers and feedback from the teams I've led.
+            </p>
+            <div id="skills-legend" class="mt-6 flex flex-wrap gap-2"></div>
+          </div>
+          <div class="relative aspect-square max-w-[440px] mx-auto w-full">
+            <canvas id="skills-chart"></canvas>
+          </div>
+        </div>
+        <div class="mt-16">
+          <h3 class="font-display text-xl font-semibold">Achievements & community</h3>
+          <div id="achievements-content" class="mt-4 prose-section"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">05 · Contact</div>
+            <div id="contact-intro" class="mt-2 prose-section"></div>
+            <div class="mt-8 space-y-3 text-sm">
+              <a id="contact-email" class="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition" href="#">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span>
+                <span data-email></span>
+              </a>
+              <a id="contact-phone" class="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition" href="#">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.5a1 1 0 011 .76l1 4a1 1 0 01-.55 1.12L7.6 9.91a12.04 12.04 0 006.48 6.48l1.03-1.35a1 1 0 011.12-.55l4 1a1 1 0 01.76 1V19a2 2 0 01-2 2A16 16 0 013 5z"/></svg></span>
+                <span data-phone></span>
+              </a>
+              <a id="contact-linkedin" class="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition" target="_blank" rel="noopener" href="#">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.82-2.2 3.75-2.2 4 0 4.75 2.63 4.75 6.05V24h-4v-7.6c0-1.8-.03-4.12-2.52-4.12-2.52 0-2.9 1.97-2.9 4v7.72h-4V8z"/></svg></span>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+          <form id="contact-form" class="rounded-2xl bg-white/60 dark:bg-slate-900/50 backdrop-blur p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5">
+            <div class="grid gap-4">
+              <label class="block">
+                <span class="text-sm font-medium">Name</span>
+                <input required type="text" name="name" class="mt-1 block w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </label>
+              <label class="block">
+                <span class="text-sm font-medium">Email</span>
+                <input required type="email" name="email" class="mt-1 block w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </label>
+              <label class="block">
+                <span class="text-sm font-medium">Message</span>
+                <textarea required name="message" rows="4" class="mt-1 block w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+              </label>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shadow-lg shadow-brand-500/30">
+                Send message
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+              <p id="contact-status" class="text-sm text-slate-500 dark:text-slate-400"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200/60 dark:border-slate-800/60 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+      <p>© <span id="year"></span> <span data-name>John Doe</span>. Built with Vite & Tailwind.</p>
+      <p class="mt-1">Edit <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">content.md</code> to update this site.</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
